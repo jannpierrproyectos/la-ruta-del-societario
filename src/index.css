@@ -144,3 +144,9 @@
     appearance: none;
   }
 }
+
+@layer components {
+  .sobre-dialogo::backdrop {
+    background: rgb(17 17 17 / 0.55);
+  }
+}
