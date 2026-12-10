@@ -1,6 +1,6 @@
 ---
 name: La Ruta del Societario
-description: Directorio curado de recursos de investigación en salud del CPA de la SCSF
+description: Directorio de recursos revisados de investigación en salud del CPA de la SCSF
 colors:
   amarillo-escudo: "#FFCD00"
   amarillo-claro: "#FFF6CC"

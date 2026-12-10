@@ -12,7 +12,7 @@ Estudiantes de medicina y ciencias de la salud de la Sociedad Científica de San
 
 ## Product Purpose
 
-La Ruta del Societario es un directorio curado por el Comité Permanente Académico (CPA) de la SCSF. Ordena 32 recursos gratuitos o de libre consulta (cursos, videos, guías y herramientas) en una ruta de cinco estaciones y un desvío. El éxito es que un estudiante encuentre el recurso adecuado para su etapa en menos de un minuto.
+La Ruta del Societario es un directorio de recursos revisados por el Comité Permanente Académico (CPA) de la SCSF. Ordena 32 recursos gratuitos o de libre consulta (cursos, videos, guías y herramientas) en una ruta de cinco estaciones y un desvío. El éxito es que un estudiante encuentre el recurso adecuado para su etapa en menos de un minuto.
 
 ## Positioning
 

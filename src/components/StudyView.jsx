@@ -222,7 +222,7 @@ function Sidebar({ current, seen, hits }) {
       </nav>
       <div className="mt-auto flex items-center gap-2.5 px-1.5">
         <img src="/assets/logo-cpa.png" alt="" className="h-8 w-auto rounded bg-white p-0.5" />
-        <span className="text-xs leading-snug text-[#CFCFCF]">Curado por el Comité Permanente Académico</span>
+        <span className="text-xs leading-snug text-[#CFCFCF]">Revisado por el Comité Permanente Académico</span>
       </div>
     </aside>
   )
