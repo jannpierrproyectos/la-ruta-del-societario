@@ -127,6 +127,9 @@ function Landing() {
           </p>
         </div>
         <nav className="flex items-center gap-6">
+          <a href={stationHref(stations[0].id)} className="hidden min-h-[44px] items-center font-bold no-underline sm:flex">
+            Recursos
+          </a>
           <button
             type="button"
             onClick={() => dialog.current?.showModal()}
@@ -134,9 +137,6 @@ function Landing() {
           >
             Sobre el CPA
           </button>
-          <a href={stationHref(stations[0].id)} className="hidden min-h-[44px] items-center font-bold no-underline sm:flex">
-            Recursos
-          </a>
         </nav>
       </header>
 
