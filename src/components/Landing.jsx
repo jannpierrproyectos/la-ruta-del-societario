@@ -1,9 +1,10 @@
+import { useRef } from 'react'
 import { mainStations, stations, totalResources } from '../data/ruta.js'
 import { stationHref } from '../lib/route.js'
 import { plural } from '../lib/text.js'
 import { Logos } from './Logos.jsx'
 import Footer from './Footer.jsx'
-import { ArrowRight, Chevron, Plus } from './Icons.jsx'
+import { ArrowRight, Chevron, Close, Plus } from './Icons.jsx'
 
 const detour = stations.find((station) => station.detour)
 
@@ -55,7 +56,65 @@ function RouteMap() {
   )
 }
 
+function SobreElCPA({ dialog }) {
+  const close = () => dialog.current?.close()
+  return (
+    <dialog
+      ref={dialog}
+      aria-labelledby="sobre-el-cpa-titulo"
+      onClick={(event) => event.target === dialog.current && close()}
+      className="sobre-dialogo m-0 mt-auto max-h-[92vh] w-full max-w-none overflow-y-auto rounded-t-md border-t-8 border-amarillo bg-white p-0 text-texto sm:m-auto sm:max-w-[640px] sm:rounded-md sm:border-[3px] sm:border-negro sm:border-t-8 sm:border-t-amarillo"
+    >
+      <div className="px-6 pb-8 pt-6 sm:px-9 sm:pb-9 sm:pt-7">
+        <div className="flex items-start justify-between gap-4">
+          <h2 id="sobre-el-cpa-titulo" className="font-display text-[40px] font-extrabold uppercase leading-[0.95] text-negro">
+            Sobre el CPA
+          </h2>
+          <button type="button" onClick={close} className="boton-chico -mr-2 border-transparent px-3" aria-label="Cerrar">
+            <Close size={18} />
+          </button>
+        </div>
+        <div className="mt-5 space-y-4 text-base leading-relaxed">
+          <p>
+            El Comité Permanente Académico (CPA) es uno de los comités de la Sociedad Científica de San Fernando (SCSF). La SCSF la
+            fundaron estudiantes y docentes de la Facultad de Medicina de la Universidad Nacional Mayor de San Marcos el 7 de junio de
+            1991, para promover la investigación científica en el pregrado.
+          </p>
+          <p>
+            El CPA se encarga de la formación académica de los socios: organiza clases y cursos que van desde repasos de ciencias básicas
+            hasta lectura crítica y metodología de la investigación. La Ruta del Societario reúne los recursos que el comité recomienda a
+            quien recién empieza a investigar.
+          </p>
+        </div>
+        <dl className="mt-7 border-t-[3px] border-negro pt-5 text-[15px] leading-snug">
+          <div className="grid gap-1 sm:grid-cols-[150px_1fr] sm:gap-4">
+            <dt className="font-bold text-negro">Iniciativa</dt>
+            <dd className="m-0">
+              Sarah Berenice Quiroz Bobadilla
+              <br />
+              <span className="text-secundario">Directora del Comité Permanente Académico</span>
+            </dd>
+          </div>
+          <div className="mt-4 grid gap-1 sm:grid-cols-[150px_1fr] sm:gap-4">
+            <dt className="font-bold text-negro">Diseño y desarrollo</dt>
+            <dd className="m-0">
+              Jann Pierr Franco Manrique Hidalgo
+              <br />
+              <span className="text-secundario">Coordinador de Investigación del Comité Permanente Académico</span>
+            </dd>
+          </div>
+          <div className="mt-4 grid gap-1 sm:grid-cols-[150px_1fr] sm:gap-4">
+            <dt className="font-bold text-negro">Gestión</dt>
+            <dd className="m-0">2026</dd>
+          </div>
+        </dl>
+      </div>
+    </dialog>
+  )
+}
+
 function Landing() {
+  const dialog = useRef(null)
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden border-t-8 border-amarillo bg-papel">
       <header className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-10">
@@ -67,9 +126,18 @@ function Landing() {
             Comité Permanente Académico
           </p>
         </div>
-        <a href={stationHref(stations[0].id)} className="flex min-h-[44px] items-center font-bold no-underline">
-          Recursos
-        </a>
+        <nav className="flex items-center gap-6">
+          <a href={stationHref(stations[0].id)} className="hidden min-h-[44px] items-center font-bold no-underline sm:flex">
+            Recursos
+          </a>
+          <button
+            type="button"
+            onClick={() => dialog.current?.showModal()}
+            className="flex min-h-[44px] cursor-pointer items-center bg-transparent p-0 font-bold text-negro hover:text-rojo"
+          >
+            Sobre el CPA
+          </button>
+        </nav>
       </header>
 
       <main className="mx-auto flex w-full max-w-[1240px] flex-1 flex-wrap items-center gap-10 px-5 pb-0 pt-4 sm:px-10 lg:gap-14 lg:pb-14 lg:pt-10">
@@ -99,6 +167,8 @@ function Landing() {
           <RouteMap />
         </section>
       </main>
+
+      <SobreElCPA dialog={dialog} />
 
       <Footer />
     </div>
