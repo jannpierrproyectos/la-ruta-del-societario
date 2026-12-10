@@ -5,7 +5,7 @@ const heroStations = [
   ['estacion-01', '01', 'Principios básicos'],
   ['estacion-02', '02', 'Reportes y series'],
   ['estacion-03', '03', 'Bibliometría'],
-  ['estacion-04', '04', 'Observacionales'],
+  ['estacion-04', '04', 'Estudios observ.'],
   ['estacion-05', '05', 'Revisiones'],
 ]
 
@@ -96,7 +96,7 @@ function Hero({ visibleStationIds = heroStations.map(([id]) => id) }) {
                 </div>
                 <div>
                   <p className="text-sm font-black sm:text-base">Mapa de aprendizaje</p>
-                  <p className="text-xs text-white/62 sm:text-sm">5 estaciones formativas</p>
+                  <p className="text-xs text-white/62 sm:text-sm">5 estaciones formativas y un módulo complementario</p>
                 </div>
               </div>
               <div className="hidden rounded-full border border-white/15 px-3 py-1 text-xs font-bold text-white/75 sm:block">
@@ -105,7 +105,9 @@ function Hero({ visibleStationIds = heroStations.map(([id]) => id) }) {
             </div>
 
             <div className="relative mt-3 min-w-0 sm:mt-6">
-              <div className="absolute left-6 top-6 hidden h-0.5 w-[calc(100%-3rem)] bg-gradient-to-r from-gold via-white/20 to-gold/70 md:block" />
+              {displayedHeroStations.length > 0 ? (
+                <div className="absolute left-6 top-6 hidden h-0.5 w-[calc(100%-3rem)] bg-gradient-to-r from-gold via-white/20 to-gold/70 md:block" />
+              ) : null}
               <div className="-mx-1 overflow-x-auto overscroll-x-contain scroll-smooth px-1 pb-2 pr-8 [scroll-padding-inline:0.25rem] md:mx-0 md:overflow-visible md:px-0 md:pb-0 md:pr-0">
                 <div className="flex w-max min-w-max snap-x snap-mandatory gap-2 pr-8 md:grid md:w-auto md:min-w-0 md:grid-cols-5 md:gap-3 md:pr-0">
                   {displayedHeroStations.map(([id, number, label], index) => {
@@ -140,6 +142,17 @@ function Hero({ visibleStationIds = heroStations.map(([id]) => id) }) {
                 </div>
               </div>
             </div>
+
+            {visibleStationIds.includes('instrumentos-validacion') ? (
+              <a
+                href="#instrumentos-validacion"
+                className="relative mt-3 flex items-center gap-2 rounded-md border border-gold/30 bg-white/[0.06] p-3 text-xs font-bold text-white/85 transition hover:border-gold hover:bg-white/[0.10] focus:outline-none focus:ring-2 focus:ring-gold sm:text-sm"
+              >
+                <span className="text-gold" aria-hidden="true">+</span>
+                Complemento: Instrumentos y validación
+                <ArrowDown size={16} className="ml-auto shrink-0 text-gold" aria-hidden="true" />
+              </a>
+            ) : null}
 
             <div className="relative mt-3 hidden items-center gap-3 rounded-md border border-white/10 bg-white/[0.06] p-4 sm:flex">
               <BookMarked className="text-gold" size={21} aria-hidden="true" />

@@ -1,15 +1,20 @@
-import { BookOpenCheck, Wrench } from 'lucide-react'
+import { BookOpenCheck, FileText, Wrench } from 'lucide-react'
 import ResourceCard from './ResourceCard.jsx'
 
-const categoryOrder = ['Herramientas', 'Tutoriales']
+const categoryOrder = ['Herramientas', 'Tutoriales', 'Documentos']
 const stationMicrocopy = {
   'estacion-01': 'Empieza aquí',
   'estacion-02': 'Aprende a reportar',
   'estacion-03': 'Explora producción científica',
   'estacion-04': 'Diseña y reporta',
   'estacion-05': 'Sintetiza evidencia',
+  'instrumentos-validacion': 'Profundiza según tu estudio',
 }
 const categoryStyles = {
+  Documentos: {
+    icon: FileText,
+    label: 'border-gold/30 bg-amberSoft text-ink',
+  },
   Herramientas: {
     icon: Wrench,
     label: 'border-gold/30 bg-amberSoft text-ink',
@@ -43,7 +48,7 @@ function ResourceSection({ station }) {
             <div className="relative grid gap-3 sm:gap-4 lg:grid-cols-[1fr_auto] lg:items-start">
               <div>
                 <p className="inline-flex rounded-full border border-gold/30 bg-white/80 px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.12em] text-gold sm:px-3 sm:text-xs sm:tracking-[0.14em]">
-                  Estación {station.number}
+                  {station.complementary ? 'Módulo complementario' : `Estación ${station.number}`}
                 </p>
                 <h2 className="mt-2 text-xl font-black text-ink sm:mt-3 sm:text-3xl">{station.title}</h2>
                 <p className="mt-1.5 text-xs font-black uppercase tracking-[0.1em] text-coal/55 sm:mt-2 sm:text-sm sm:tracking-[0.12em]">

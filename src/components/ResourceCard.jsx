@@ -1,4 +1,4 @@
-import { BookOpen, CheckSquare, Code2, Copy, ExternalLink, FileText, PlaySquare, Wrench } from 'lucide-react'
+import { BookOpen, CheckSquare, Code2, Copy, Download, ExternalLink, FileText, PlaySquare, Wrench } from 'lucide-react'
 import { useState } from 'react'
 
 const typeStyles = {
@@ -38,6 +38,7 @@ const getKind = (resource) => {
   const value = `${resource.type} ${resource.name}`.toLowerCase()
 
   if (resource.commands) return 'code'
+  if (resource.category === 'Documentos') return 'guide'
   if (value.includes('checklist')) return 'checklist'
   if (value.includes('manual')) return 'manual'
   if (value.includes('guía') || value.includes('guia')) return 'guide'
@@ -49,6 +50,8 @@ const getIcon = (resource) => {
   const value = `${resource.type} ${resource.name}`.toLowerCase()
 
   if (resource.commands) return Code2
+  if (resource.type === 'Libro') return BookOpen
+  if (resource.category === 'Documentos') return FileText
   if (value.includes('checklist')) return CheckSquare
   if (value.includes('manual')) return BookOpen
   if (value.includes('guía') || value.includes('guia')) return FileText
@@ -96,8 +99,15 @@ function ResourceCard({ resource }) {
       <h3 className="mt-4 text-lg font-black leading-snug text-ink sm:mt-5 sm:text-xl">{resource.name}</h3>
       <p className="mt-2 flex-1 text-sm leading-5 text-coal/75 sm:leading-6">{resource.description}</p>
 
+      {resource.source || resource.fileInfo ? (
+        <div className="mt-3 space-y-1 text-xs leading-5 text-coal/65">
+          {resource.source ? <p>{resource.source}</p> : null}
+          {resource.fileInfo ? <p className="font-bold">{resource.fileInfo}</p> : null}
+        </div>
+      ) : null}
+
       {resource.commands ? (
-        <div className="mt-3 rounded-lg border border-gold/20 bg-ink p-3 font-mono text-xs leading-5 text-amberSoft shadow-inner sm:mt-4">
+        <div className="mt-3 break-all rounded-lg border border-gold/20 bg-ink p-3 font-mono text-xs leading-5 text-amberSoft shadow-inner sm:mt-4">
           {resource.commands.map((command) => (
             <div key={command}>{command}</div>
           ))}
@@ -109,11 +119,22 @@ function ResourceCard({ resource }) {
           <a
             className="inline-flex items-center gap-2 rounded-full bg-ink px-3.5 py-2 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-coal focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 sm:px-4 sm:py-2.5"
             href={resource.link}
-            target="_blank"
+            download={resource.format === 'PPTX' ? true : undefined}
+            target={resource.format === 'PPTX' ? undefined : '_blank'}
             rel="noopener noreferrer"
           >
-            Abrir recurso
-            <ExternalLink size={16} aria-hidden="true" />
+            {resource.actionLabel ?? (resource.format === 'PDF' ? 'Abrir PDF' : resource.format === 'PPTX' ? 'Descargar PPTX' : 'Abrir recurso')}
+            {resource.format === 'PPTX' ? <Download size={16} aria-hidden="true" /> : <ExternalLink size={16} aria-hidden="true" />}
+          </a>
+        ) : null}
+        {resource.format === 'PDF' ? (
+          <a
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-2 text-sm font-bold text-ink transition hover:border-gold/70 hover:bg-amberSoft focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 sm:px-4 sm:py-2.5"
+            href={resource.link}
+            download
+          >
+            Descargar
+            <Download size={16} aria-hidden="true" />
           </a>
         ) : null}
         {resource.commands ? (

@@ -1,3 +1,5 @@
+import { introductoryDocuments, observationalDocuments, instrumentsModule } from './documents.js'
+
 export const filterOptions = [
   'Todos',
   'Herramientas',
@@ -7,6 +9,10 @@ export const filterOptions = [
   'Manuales',
   'Guías',
   'Playlists',
+  'Documentos',
+  'Plantillas',
+  'Presentaciones',
+  'Libros',
 ]
 
 const youtubeLogo = '/logos/youtube.ico'
@@ -22,6 +28,7 @@ export const stations = [
     title: 'Principios básicos',
     description: 'Base inicial para aprender a buscar, leer, escribir y analizar información científica.',
     resources: [
+      ...introductoryDocuments,
       {
         id: 'redaccion-cientifica',
         name: 'Redacción científica',
@@ -234,6 +241,7 @@ export const stations = [
     title: 'Estudios observacionales',
     description: 'Recursos para diseñar, reportar y fortalecer estudios observacionales en salud.',
     resources: [
+      ...observationalDocuments,
       {
         id: 'strobe',
         name: 'STROBE',
@@ -356,4 +364,5 @@ export const stations = [
       },
     ],
   },
+  instrumentsModule,
 ]

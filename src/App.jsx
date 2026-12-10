@@ -44,6 +44,9 @@ function App() {
             resource.type,
             resource.category,
             resource.description,
+            resource.source,
+            resource.fileInfo,
+            ...(resource.keywords ?? []),
             ...(resource.commands ?? []),
           ].join(' '),
         )
