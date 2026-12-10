@@ -4,18 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#161616',
-        coal: '#2a2a2a',
-        paper: '#f8f7f2',
-        line: '#e7e1d2',
-        gold: '#c79a2b',
-        amberSoft: '#fff6db',
+        amarillo: '#FFCD00',
+        'amarillo-claro': '#FFF6CC',
+        rojo: '#C8102E',
+        negro: '#111111',
+        cpa: '#2B2B2B',
+        texto: '#3A3A3A',
+        secundario: '#4A4A4A',
+        papel: '#FAFAF7',
+        fondo: '#F4F3EF',
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-      },
-      boxShadow: {
-        soft: '0 14px 40px -30px rgba(22, 22, 22, 0.45)',
+        display: ['"Barlow Condensed"', '"Arial Narrow"', 'sans-serif'],
+        sans: ['"Public Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
     },
   },
