@@ -63,18 +63,18 @@ function SobreElCPA({ dialog }) {
       ref={dialog}
       aria-labelledby="sobre-el-cpa-titulo"
       onClick={(event) => event.target === dialog.current && close()}
-      className="sobre-dialogo m-0 mt-auto max-h-[92vh] w-full max-w-none overflow-y-auto rounded-t-md border-t-8 border-amarillo bg-white p-0 text-texto sm:m-auto sm:max-w-[640px] sm:rounded-md sm:border-[3px] sm:border-negro sm:border-t-8 sm:border-t-amarillo"
+      className="sobre-dialogo m-0 mt-auto w-full max-w-none overflow-y-auto rounded-t-md border-t-8 border-amarillo bg-white p-0 text-texto sm:m-auto sm:max-w-[640px] sm:rounded-md sm:border-[3px] sm:border-negro sm:border-t-8 sm:border-t-amarillo"
     >
-      <div className="px-6 pb-8 pt-6 sm:px-9 sm:pb-9 sm:pt-7">
-        <div className="flex items-start justify-between gap-4">
-          <h2 id="sobre-el-cpa-titulo" className="font-display text-[40px] font-extrabold uppercase leading-[0.95] text-negro">
+      <div className="sticky top-0 z-10 flex items-center justify-between gap-4 bg-white px-5 pb-3 pt-4 sm:px-9 sm:pb-2 sm:pt-7">
+          <h2 id="sobre-el-cpa-titulo" className="font-display text-[30px] font-extrabold uppercase leading-[0.95] text-negro sm:text-[40px]">
             Sobre el CPA
           </h2>
           <button type="button" onClick={close} className="boton-chico -mr-2 border-transparent px-3" aria-label="Cerrar">
-            <Close size={18} />
+            <Close size={20} />
           </button>
-        </div>
-        <div className="mt-5 space-y-4 text-base leading-relaxed">
+      </div>
+      <div className="px-5 pb-6 sm:px-9 sm:pb-9">
+        <div className="mt-1 space-y-3 text-[15px] leading-normal sm:mt-3 sm:space-y-4 sm:text-base sm:leading-relaxed">
           <p>
             El Comité Permanente Académico (CPA) es uno de los comités de la Sociedad Científica de San Fernando (SCSF). La SCSF la
             fundaron estudiantes y docentes de la Facultad de Medicina de la Universidad Nacional Mayor de San Marcos el 7 de junio de
@@ -86,8 +86,8 @@ function SobreElCPA({ dialog }) {
             quien recién empieza a investigar.
           </p>
         </div>
-        <dl className="mt-7 border-t-[3px] border-negro pt-5 text-[15px] leading-snug">
-          <div className="grid gap-1 sm:grid-cols-[150px_1fr] sm:gap-4">
+        <dl className="mt-5 border-t-[3px] border-negro pt-4 text-sm leading-snug sm:mt-7 sm:pt-5 sm:text-[15px]">
+          <div className="grid gap-0.5 sm:grid-cols-[150px_1fr] sm:gap-4">
             <dt className="font-bold text-negro">Iniciativa</dt>
             <dd className="m-0">
               Sarah Berenice Quiroz Bobadilla
@@ -95,7 +95,7 @@ function SobreElCPA({ dialog }) {
               <span className="text-secundario">Directora del Comité Permanente Académico</span>
             </dd>
           </div>
-          <div className="mt-4 grid gap-1 sm:grid-cols-[150px_1fr] sm:gap-4">
+          <div className="mt-3 grid gap-0.5 sm:mt-4 sm:grid-cols-[150px_1fr] sm:gap-4">
             <dt className="font-bold text-negro">Diseño y desarrollo</dt>
             <dd className="m-0">
               Jann Pierr Franco Manrique Hidalgo
@@ -103,7 +103,7 @@ function SobreElCPA({ dialog }) {
               <span className="text-secundario">Coordinador de Investigación del Comité Permanente Académico</span>
             </dd>
           </div>
-          <div className="mt-4 grid gap-1 sm:grid-cols-[150px_1fr] sm:gap-4">
+          <div className="mt-3 grid gap-0.5 sm:mt-4 sm:grid-cols-[150px_1fr] sm:gap-4">
             <dt className="font-bold text-negro">Gestión</dt>
             <dd className="m-0">2026</dd>
           </div>
