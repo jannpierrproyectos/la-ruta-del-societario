@@ -146,6 +146,18 @@
 }
 
 @layer components {
+  .sobre-dialogo {
+    max-height: 80vh;
+    max-height: 80dvh;
+  }
+
+  @media (min-width: 640px) {
+    .sobre-dialogo {
+      max-height: 90vh;
+      max-height: 90dvh;
+    }
+  }
+
   .sobre-dialogo::backdrop {
     background: rgb(17 17 17 / 0.55);
   }
