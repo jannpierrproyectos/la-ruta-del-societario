@@ -55,6 +55,39 @@ function RouteMap() {
   )
 }
 
+function irASobre(event) {
+  event.preventDefault()
+  document.getElementById('sobre-el-cpa')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+function SobreElCPA() {
+  return (
+    <section id="sobre-el-cpa" className="mt-14 border-t-[3px] border-negro bg-white sm:mt-20">
+      <div className="mx-auto flex w-full max-w-[1240px] flex-wrap gap-x-14 gap-y-6 px-5 py-12 sm:px-10 sm:py-16">
+        <h2 className="flex-[1_1_260px] font-display text-[44px] font-extrabold uppercase leading-[0.95] text-negro">
+          Sobre el CPA
+        </h2>
+        <div className="max-w-[44rem] flex-[2_1_440px] space-y-4 text-base leading-relaxed text-texto sm:text-lg">
+          <p>
+            El Comité Permanente Académico (CPA) es uno de los comités de la Sociedad Científica de San Fernando (SCSF). La SCSF la
+            fundaron estudiantes y docentes de la Facultad de Medicina de la Universidad Nacional Mayor de San Marcos el 7 de junio de
+            1991, para promover la investigación científica en el pregrado.
+          </p>
+          <p>
+            El CPA se encarga de la formación académica de los socios: organiza clases y cursos que van desde repasos de ciencias básicas
+            hasta lectura crítica y metodología de la investigación. La Ruta del Societario reúne los recursos que el comité recomienda a
+            quien recién empieza a investigar.
+          </p>
+          <p className="border-t border-[#DDDAD2] pt-4 text-base text-secundario">
+            Se hizo durante la gestión 2026 del CPA. La idea fue de Sarah Berenice Quiroz Bobadilla, directora del comité, y la
+            desarrolló Jann Pierr Franco Manrique Hidalgo, coordinador de investigación del CPA.
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Landing() {
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden border-t-8 border-amarillo bg-papel">
@@ -67,9 +100,14 @@ function Landing() {
             Comité Permanente Académico
           </p>
         </div>
-        <a href={stationHref(stations[0].id)} className="flex min-h-[44px] items-center font-bold no-underline">
-          Recursos
-        </a>
+        <nav className="flex items-center gap-6">
+          <a href="#sobre-el-cpa" onClick={irASobre} className="flex min-h-[44px] items-center font-bold no-underline">
+            Sobre el CPA
+          </a>
+          <a href={stationHref(stations[0].id)} className="hidden min-h-[44px] items-center font-bold no-underline sm:flex">
+            Recursos
+          </a>
+        </nav>
       </header>
 
       <main className="mx-auto flex w-full max-w-[1240px] flex-1 flex-wrap items-center gap-10 px-5 pb-0 pt-4 sm:px-10 lg:gap-14 lg:pb-14 lg:pt-10">
@@ -99,6 +137,8 @@ function Landing() {
           <RouteMap />
         </section>
       </main>
+
+      <SobreElCPA />
 
       <Footer />
     </div>
